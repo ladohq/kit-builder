@@ -11,17 +11,17 @@ find the rest yourself.
 
 ## Round format
 
-A round is one message. Each decision in it gets its own block, in this order:
+A round is several `ask_human` calls in a row, one per decision:
 
-```
-**Question.** <one question, answerable in a sentence>
-**Context.** <why it matters for the kit; what you already found, with where>
-**Recommendation.** <your answer and why; usually the simpler option>
-```
+- `question`: the question itself, answerable in a sentence;
+- `details`: why it matters for the kit, what you already found (with where), and your
+  recommendation with why (usually the simpler option);
+- `choices`: the options, the recommended one first; leave the free answer on.
 
-Put several questions in one round when none of their answers changes another; number
-them, so the human can answer "1 yes, 2 as you recommend". A question whose sense or
-options depend on an earlier answer waits for that answer, in a round of its own.
+LADO shows the round in one card and the human answers it with one Send; end your turn
+after the round, the answers come as messages. Put several questions in one round when
+none of their answers changes another. A question whose sense or options depend on an
+earlier answer waits for that answer, in a round of its own.
 Write each answer down as a requirement (R-number) or as a decision in the blueprint at
 once, so nothing lives only in the chat. When an answer contradicts an earlier one, say so
 and ask which holds.

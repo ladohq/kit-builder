@@ -1,5 +1,5 @@
 name: kit-builder
-version: 0.8.1
+version: 0.9.0
 description: >-
   Build and evaluate LADO kits. A supervisor interviews you about your process or starts
   from an archetype, writes a blueprint that says why each part of the kit exists, an
@@ -9,7 +9,7 @@ description: >-
   The blueprint, the plan and the reports are artifacts you read in LADO's UI.
 supervisor: supervisor
 dependencies:
-  lado: ">=0.30"
+  lado: ">=0.37"
   skills:
     mattpocock-skills:
       from: https://github.com/mattpocock/skills@v1.2.3
