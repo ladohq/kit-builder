@@ -1,12 +1,15 @@
 ---
 name: kit-budget
-description: Complexity budget of a LADO kit — a script that counts roles, flow steps, gates, prompt words, skills, MCP servers and similar paragraphs and gives each a green, yellow or red zone — and a script that draws each flow as an SVG graph and compares the built flows with the blueprint's flow skeletons. Use when evaluating a kit, when a blueprint needs its budget section or its flow diagrams, or before adding a role, step, gate or skill.
+description: Complexity budget of a LADO kit — a script that counts roles, flow steps, gates, prompt words, skills, MCP servers and similar paragraphs and gives each a green, yellow or red zone — and a script that draws each flow as an SVG graph and compares the built flows with the blueprint's flow skeletons. Use when evaluating a kit, when a blueprint needs its budget section or its flow diagrams, or before adding a role, step, gate or skill; the zones are a hint for the author, never a reason to send a kit back or a thing to show the human.
 ---
 
 # Kit budget
 
-The simplest kit that solves the task wins. The budget makes "simple" a number: every part
-over green needs a reason written in the kit's `BLUEPRINT.md` (section "Complexity budget").
+The simplest kit that solves the task wins. The budget makes "simple" a number, as a hint
+for whoever writes the kit. Its limits are our starting values, never tested against how
+kits do in use, so a zone is never a reason to send a kit back, never a finding of its own
+and never shown to the human: the evaluation asks whether the kit does what the human
+asked (`kit-rubric`). The numbers go into section 4 of the kit's `BLUEPRINT.md`.
 
 ## Run it
 
@@ -89,12 +92,10 @@ Rewording a repeat until it scores under 55% does not fix it.
 
 ## Reading the result
 
-- Green: nothing to justify.
-- Yellow: allowed when `BLUEPRINT.md` says which requirement needs it and why a simpler
-  shape does not work.
-- Red: cut it before release (merge roles or steps, move text into a skill). The thresholds
-  are starting values: if a red measure truly cannot be cut, the lead takes it to the
-  human: the author reports `blocked`, the critic puts it under "Questions for the human".
+- Green: nothing to do.
+- Yellow or red: look for a simpler shape (merge roles or steps, move text into a skill,
+  cut a repeat). When there is none, write one line in section 4 of `BLUEPRINT.md`: which
+  requirement needs it. Whoever writes that part writes the line; the human is not asked.
   Changing a threshold is a change to kit-builder, not to the kit.
 
 ## Flow diagram

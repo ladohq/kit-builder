@@ -166,7 +166,9 @@ The supervisor's step `release` of `create` and `improve`, in this order. "The s
 branch" is the branch the run started from, checked out in the supervisor's repository
 (main, or master after a plain `git init`).
 1. Settle the version with the human; on a later visit keep the one in `kit.yaml` unless
-   they change it. Set it in `kit.yaml` in the run's worktree and commit on the run's
+   they change it. Set it in `kit.yaml` in the run's worktree; add each line of "Backlog"
+   in the critic's last `evaluation` to `BACKLOG.md` at the root of the run's worktree
+   (create it when missing), so what was left open is not lost; commit both on the run's
    branch. A tag that already exists for it later means the version is wrong: settle it
    again here.
 2. In the run's worktree, note `git rev-parse HEAD`, then merge the start branch into the

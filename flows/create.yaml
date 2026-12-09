@@ -1,14 +1,14 @@
 name: create
 description: >-
   A new LADO kit from the interview to a release tag: the supervisor interviews the human
-  and writes the blueprint, the human approves it, the author writes the kit, the critic
-  checks it against the budget and the rubric, the human approves the release, the
-  supervisor tags it. The kit's repository is the session's repository.
+  and writes the blueprint, the human approves a plain outline of the kit, the author writes
+  it, the critic checks that it does what the human asked, the author fixes what the critic
+  found, the human approves the release, the supervisor tags it. The kit's repository is the session's repository.
 start: design
 states:
   design:
     agent: supervisor
-    produces: [blueprint]
+    produces: [blueprint, outline]
     do: |
       Design the kit with the human, in the chat, as your role describes (section
       "Interview in rounds"; the branches and the template are in `kit-interview`).
@@ -21,21 +21,23 @@ states:
          path is in `flow_status` for the run), draw its flow skeletons into
          `blueprint-flows/` (`kit-interview`) and commit only these on the run's branch.
          Every element of the kit traces to a requirement in section 3; the planned budget
-         is in section 4.
+         is in section 4. The requirements you show the human are in plain words, without
+         their numbers.
       On a later visit revise `BLUEPRINT.md` as committed in the run's worktree, not the
       artifact or your memory: the author may have updated its section 4 since. The
       previous step's note says why you are back: the human's
       reason for rejecting it at the gate, or what the author could not build. Settle it
       with the human, then update `BLUEPRINT.md` and its diagrams and commit only these.
       Done when the blueprint answers every open question and is committed. Write the
-      artifact `blueprint` from it and report `ready` as your role describes ("Artifacts
-      and notes"): note_summary is the kit's name and its shape in one line.
+      artifacts `blueprint` and `outline` and report `ready` as your role describes
+      ("Artifacts and notes"): note_summary says in plain words what the kit will do.
     outcomes: {ready: design_ok}
   design_ok:
     gate: approval
-    reads: [blueprint]
+    reads: [outline]
     ask: >-
-      Approve the blueprint and its flow diagrams? The author builds the kit from them.
+      Approve this description of the kit? The kit is built from it; on reject, say what to
+      change.
     outcomes: {approved: build, rejected: design}
   build:
     agent: author
@@ -50,20 +52,20 @@ states:
     agent: critic
     max_visits: 3
     reads: [blueprint, build-report]
-    produces: [evaluation]
+    produces: [evaluation, release-summary]
     do: |
       Check the kit against the artifact `blueprint`.
     outcomes: {approved: release_ok, changes: build}
   release_ok:
     gate: approval
-    reads: [blueprint, evaluation]
+    reads: [release-summary]
     ask: >-
-      Release the kit? The supervisor sets the version, checks it, merges the run's branch
-      into the branch the run started from and tags it locally.
+      Release the kit? It gets a version and a tag on your machine; pushing it is asked
+      separately. On reject, say what to change: only that change is checked again.
     outcomes: {approved: release, rejected: build}
   release:
     agent: supervisor
-    reads: [blueprint]
+    reads: [blueprint, evaluation]
     do: |
       Release the kit as `lado-kit-format` describes ("Releasing"): 0.1.0 when the
       repository has no `v*` tag yet, unless the human wants another; otherwise the next

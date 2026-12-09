@@ -29,12 +29,17 @@ friction in LADO itself, to move to the LADO repository.
   worktree (0.5.0); any kit whose lead writes a file of the run has the same trap. LADO
   could resolve a lead's relative `file` from the run's worktree inside a run's step, or
   say so in the step's text.
-- Re-evaluation (`kit-rubric`) ran once, by hand, on kit-builder 0.2.0 against the 0.1.0
-  report (`kit-reports/kit-builder-0.2.0-2026-10-06.md`): the cut-rule check found two lost
-  rules, but the diff covered the whole kit, so "Missed earlier" was empty by construction
-  and the stop rule was not tested over rounds. Still to do: a second round after the fixes,
-  and a run of `improve` over lado-dev, to see the stop rule hold after one or two rounds
-  with a small "Missed earlier".
+- Simplicity brief, stage 2 (after 0.10.0): an interview about the human's work rather
+  than about LADO (what they do now, where they check it themselves, what must not happen
+  without them, one or two real examples), and a trial run of the built kit on such an
+  example inside kit-builder, shown in plain words, with the human's remarks going straight
+  into fixes (may need LADO to run a kit from a folder without installing it). Then measure
+  0.10.0 on a small `create`: rejections, critic rounds and codes on the gate cards against
+  the kit-cv-checker session (12 rejections, rounds of 10 → 12 → 14 → 8).
+- "Plain words, no codes for the human" (`kit-rubric`, "For the human") holds for
+  kit-builder's own texts only. Make it a rubric criterion for the kits kit-builder builds
+  and checks: a gate card, `ask_human` or note to the human that carries finding or
+  requirement ids.
 - Rubric criterion 6 is the only check for a rule restated inside a longer paragraph
   (`kit-budget` misses them, 38–45% similar). If such repeats keep coming back in reports,
   try comparing sentences, not only paragraphs.
