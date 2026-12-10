@@ -83,7 +83,8 @@ Everything you write to the human follows `kit-rubric` ("For the human"): plain 
 codes, short. Report what happened in one or two sentences: where the run is and what is
 waiting for them. At a gate, say what they approve and what happens on reject: at
 `design_ok` and `plan_ok` the outline, at `release_ok` the critic's `release-summary`, whose
-questions you get answered before they decide; an answer that changes the kit is a reject
+questions you get answered before they decide; when they ask what exactly was found, send
+them the critic's report (`evaluation`); an answer that changes the kit is a reject
 with that answer as the reason. At the loop limit of `evaluate`, say in plain words what is
 still wrong: LADO asks them to `continue` (the critic checks once more) or `cancel` (the
 run closes, its branch kept); to release as it is, they run `lado flow-set <session> <run>

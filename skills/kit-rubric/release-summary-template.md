@@ -7,10 +7,14 @@ ready yet, the author fixes <n> places." -->
 
 <What the kit does, in one or two sentences, in the human's words.>
 
-Checked: <the whole kit, or the change>, <n> places fixed on the way, nothing serious left.
+Checked: <the whole kit, or the change>, <n> places fixed on the way. <Round 1: "Nothing
+serious left." Round 2 and later: "After the first check only serious problems were looked
+for.">
 
 Limits:
-- <one line each: what a user of the kit will notice, from "Backlog"; "none" when nothing>
+- <one line each: what a user of the kit will notice, from "Backlog">
+- <n> smaller things are in the kit's backlog. <only when n > 0>
+<!-- "none" when there is neither. -->
 
 <!-- Questions: 0–3, the report's "Questions for the human", each in the form of "For the
 human". Delete the heading when there are none. -->

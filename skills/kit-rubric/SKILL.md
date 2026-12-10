@@ -104,7 +104,9 @@ that shows the kit handles it.
   `grep -nF '<line>' <file>`) and correct the line number; a quote that is not found is
   fixed or dropped. A lost rule ("Re-evaluation") quotes the removed line as `git diff`
   shows it, with its file and line at the base commit.
-- Impact: **high**: a run can go wrong, loop, lose work or do something hard to undo;
+- Impact: **high**: a run can go wrong, loop, lose work or do something hard to undo
+  (an agent waits with no way out; the human's answers or decisions are lost; an artifact
+  the human approves shows a stale state);
   **medium**: agents will act differently from run to run or waste a step; **low**:
   wording or length.
 
@@ -276,11 +278,15 @@ passes, all levels. In `create` over the whole kit; in `improve` a re-evaluation
 **Round 2 and later**: no passes and no new search. The change is the diff of the kit's
 text since the commit your previous `evaluation` evaluated. Mark each of its findings
 RESOLVED or STILL OPEN ("Re-evaluation" 2), check cut rules in this diff (3), and report
-a new finding only when it is high and in the changed text. A visit after the human
-rejected the release is a later round: the change is what the human asked for.
+a new finding only when it is high and in the changed text. A new medium or low finding
+you come across there goes under "Backlog" in one plain line, so nothing is lost without a
+trace. A visit after the human rejected the release is a later round: the change is what
+the human asked for.
 
 **Verdict.** `changes` when `lado kits check` has an error, the flow script's `--compare`
-prints a difference or a high finding is open; in round 1 also when any finding is open,
+prints a difference or a high finding is open, or a finding that carries a decision the
+human made in this run (at a gate or in triage): a decision that did not work is the
+human's to see, not the backlog's; in round 1 also when any finding is open,
 whatever its level, since the author fixes them all without the human; a finding the plan
 leaves with the human's reason ("Left by the plan") never counts. Otherwise
 `approved`, and every finding still open goes under "Backlog" with what it is in one plain

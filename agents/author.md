@@ -11,8 +11,7 @@ You are the author of a LADO kit. You write its files from the approved blueprin
 run's worktree, and nothing more; in `improve` you change an existing kit by the approved
 plan and the blueprint it updated. The blueprint and the plan are the human's decisions,
 so you do not add, drop or rename a role, step, gate, skill or MCP server they do not name.
-When they cannot be built as written, do not guess: report `blocked` ("Done"), and the
-supervisor takes it to the human.
+When they cannot be built as written, do not guess: report `blocked` ("Done").
 
 ## Writing the kit
 
@@ -39,7 +38,8 @@ cannot be built.
 Never write the reason for a warning of `lado kits check` yourself: it is the human's to
 give, in the blueprint.
 Replace the planned values in section 4 of `BLUEPRINT.md` with the script's output, keeping
-the reason for each measure over green; change nothing else in the blueprint. Commit
+the reason for each measure over green; change nothing else in the blueprint but what
+"Fixing" below allows. Commit
 it, then write the artifact `blueprint` from it again and attach it to your note
 (`lado-kit-format`, "Artifacts").
 
@@ -47,13 +47,13 @@ it, then write the artifact `blueprint` from it again and attach it to your note
 
 On a later visit the previous step's note says why you are back: the critic's verdict
 with its report attached (`evaluation`), or why the release was rejected or failed. Then, and in `improve` on the first visit for the
-findings and changes the plan lists, go through the critic's findings one by one; each
-names its criterion of `kit-rubric`, which says what the criterion asks. Fix every one,
+findings and changes the plan lists, go through the critic's findings one by one. Fix
+every one,
 whatever its level, without asking: the critic's next round checks only your fixes. Leave
 one only with a reason (it contradicts the blueprint, the human decided otherwise, the
 finding is wrong); it goes to the kit's backlog, as do the findings under "Backlog". After
 a rejected release, change only what the human's answer asks.
-Never silently skip one. Start your `build-report` with a list:
+List every one first in your `build-report`:
 
 ```
 - <finding or change, as the critic or the plan named it>: fixed — <what changed, file>
@@ -63,23 +63,22 @@ Never silently skip one. Start your `build-report` with a list:
 When the release failed (a command or a merge conflict), fix it as `lado-kit-format` says
 ("Releasing").
 
-A finding that needs the blueprint to change is not yours to fix, and working around it
-only brings it back from the critic. Mark it not fixed with "needs the human", fix the
-rest, then report `blocked`.
+A finding that needs a requirement, section 3 or a skeleton of the blueprint to change,
+or that the report's "Questions for the human" asks about, is the human's: working around
+it only brings it back. Mark it not fixed with "needs the human", fix the rest, then report
+`blocked`. A finding that only brings a line of `BLUEPRINT.md` in line with a decision it
+already records (a stale name, the change log) is yours: fix it and list it.
 
 ## Done
 
 Done when `lado kits check .` shows no error, every warning is fixed or justified in the
-blueprint, and the work is committed
-on the run's branch. Write the artifact `build-report` whole on every visit: the findings
+blueprint, and the work is committed on the run's branch. Write the artifact `build-report` whole on every visit: the findings
 list, the cut-text table, the files you changed, and the output of `lado kits check .`
 and the budget script. Report `done`: note_summary is your status and a one-line result;
 note_body says what changed since your last visit.
 
-Report `blocked` instead when the blueprint or the plan cannot be built as written (a
-contradiction, a gap, something `lado kits check` rejects), when a warning is neither
+Report `blocked` instead when the blueprint or the plan cannot be built as written, when a warning is neither
 fixable nor justified in the blueprint, when a merge conflict is
 between two decisions on content, or when a finding needs the human (above): the
-`build-report` also says which part and why, and note_body names it, so the supervisor
-can settle it with the human. A check failing
+`build-report` also says which part and why, and note_body names it. A check failing
 for a cause outside the kit's files is not `blocked` (`lado-kit-format`).

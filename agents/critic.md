@@ -67,7 +67,8 @@ run, write the report as an artifact named as its file and its diagrams as
 A step that checks a kit being built or changed (in the run's worktree) asks for a verdict
 instead of `done`; the author's artifact `build-report` says what it changed. Evaluate and
 report `approved` or `changes` by the round you are in (`kit-rubric`, "Rounds and
-verdict"); with `changes`, note_body names the findings to fix. When the step gives a plan
+verdict"); with `changes`, note_body names the findings to fix and the questions for the
+human. When the step gives a plan
 (`improve`), list the findings it leaves under "Left by the plan". Write also the artifact
 `release-summary` (`kit-rubric`, "Report"). The human may see your note at a gate:
 note_summary is the verdict and the number of places to fix, in plain words

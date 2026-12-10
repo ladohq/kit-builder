@@ -96,12 +96,14 @@ design (supervisor) → design_ok (gate: approval)
 - `evaluate`: `lado kits check`, whether the kit does what you asked, and the rubric (the
   complexity budget is only a hint to the author). The first round searches the whole kit
   and sends every finding back to the author; later rounds check only the fixes and send
-  back only a serious problem, so a run takes about two rounds. What is left open goes to
-  the kit's `BACKLOG.md` at release. At most three rounds: if the loop hits its limit, the
+  back only a serious problem or a decision of yours that did not work, so a run takes
+  about two rounds. Smaller things left open go to the kit's `BACKLOG.md` at release, and
+  the release card says how many. At most three rounds: if the loop hits its limit, the
   supervisor tells you what is still wrong and you answer the loop gate: `continue` (the
   critic checks once more) or `cancel`; to release as it is, run `lado flow-set <session>
   <run> release_ok --reason "<why>"`.
-- `release_ok`: you see what the kit does, its known limits and at most three questions.
+- `release_ok`: you see what the kit does, its known limits and at most three questions;
+  ask the supervisor for the critic's report when you want the detail.
   Rejecting it with what to change sends it to the author; only that change is checked
   again.
 - `release`: sets the version, checks `lado kits check . --tag vX.Y.Z`, merges the run's

@@ -116,12 +116,19 @@ stages (trial runs, session metrics, `extend`) are not requirements of this vers
   cards with questions were hard to read.
 - **R15** Small findings without the human: the critic's first round in a run searches in
   full; the author fixes every finding, whatever its level; later rounds check only the
-  fixes and report only high findings in the changed text; what is left goes to the kit's
-  `BACKLOG.md`. Target: at most 2 critic rounds and 1 rejection per run. *Source:* the
+  fixes and report only high findings in the changed text; a smaller one seen there and
+  everything else left open goes to the kit's `BACKLOG.md`, and the release summary says
+  how many, so nothing is lost without a trace. A human's decision of this run that did
+  not work blocks like a high finding; a question for the human goes to the human, never
+  to the author; a stale line of the blueprint that only lags a decision it records is the
+  author's to fix. Target: at most 2 critic rounds and 1 rejection per run. *Source:* the
   simplicity brief, stage 1, item 1; the session kit-cv-checker (2026-12-07/08, 1 create
   and 4 improve runs): 12 rejections at gates, 9 at release, mostly "fix F5.3, F3.1 and the
   lows"; `approved` with 5–14 open findings; rounds of 10 → 12 → 14 → 8 findings; `build`
-  visited up to 6 times in a run.
+  visited up to 6 times in a run; the replay of that session under 0.10.0 (`replay-report`,
+  2026-12-10): medium findings that fixes introduced vanished without a trace, a gate
+  decision that did not work went to the backlog, the author would answer the critic's
+  questions, three plan gates only to fix a stale blueprint line.
 
 ## 2. Starting point
 
@@ -291,7 +298,7 @@ Output of `uv run --script skills/kit-budget/scripts/kit_budget.py .` at the rep
 root (exit status 0), for 0.7.0: after the changes for 0.3.0 (known holes, dependency skills, the full
 pass and one verdict rule in `kit-rubric`; `kit-rubric` on the author and the supervisor),
 the flow diagram (R12), the fixes of `kit-reports/kit-builder-0.4.0-2026-10-06.md` and
-the artifacts of LADO 0.27 (R13), for 0.6.0 `expects.skills` of LADO 0.29 (no measure changed), for 0.7.0 `expects.commands` of LADO 0.30 (the author and critic prompts grew), for 0.8.0 the read-only roles of LADO 0.34 (the critic's prompt grew; the author's pointer was reworded to stay green), for 0.8.1 the flow script on a kit without flows and the marketplace's naming rule (no measure changed), for 0.9.0 the interview's rounds as separate `ask_human` calls (no measure changed), and for 0.10.0 the critic's rounds, plain words for the human and the budget as a hint (the critic's prompt grew to 794 words, the author's stayed at 794 after its budget rule became a pointer to `kit-budget`, the lead's shrank to 885). The zones are a hint (R5), so this section is for the authors of kit-builder, not a condition of release:
+the artifacts of LADO 0.27 (R13), for 0.6.0 `expects.skills` of LADO 0.29 (no measure changed), for 0.7.0 `expects.commands` of LADO 0.30 (the author and critic prompts grew), for 0.8.0 the read-only roles of LADO 0.34 (the critic's prompt grew; the author's pointer was reworded to stay green), for 0.8.1 the flow script on a kit without flows and the marketplace's naming rule (no measure changed), for 0.9.0 the interview's rounds as separate `ask_human` calls (no measure changed), and for 0.10.0 the critic's rounds, plain words for the human and the budget as a hint (the critic's prompt grew to 800 words and the author's to 800 with the fixes from the replay of kit-cv-checker, each kept green by cutting restatements; the lead's grew to 898). The zones are a hint (R5), so this section is for the authors of kit-builder, not a condition of release:
 
 ```
 # Complexity budget: kit-builder 0.10.0
@@ -305,9 +312,9 @@ the artifacts of LADO 0.27 (R13), for 0.6.0 `expects.skills` of LADO 0.29 (no me
 | Gates in a flow | flows/create.yaml | 2 | 2 / 3 | green |
 | Gates in a flow | flows/evaluate.yaml | 0 | 2 / 3 | green |
 | Gates in a flow | flows/improve.yaml | 2 | 2 / 3 | green |
-| Words in a role prompt | agents/author.md | 794 | 800 / 1500 | green |
-| Words in a role prompt | agents/critic.md | 794 | 800 / 1500 | green |
-| Words in the lead's prompt | agents/supervisor.md | 885 | 1000 / 1500 | green |
+| Words in a role prompt | agents/author.md | 800 | 800 / 1500 | green |
+| Words in a role prompt | agents/critic.md | 800 | 800 / 1500 | green |
+| Words in the lead's prompt | agents/supervisor.md | 898 | 1000 / 1500 | green |
 | Own skills | kit | 5 | 5 / 10 | green |
 | MCP servers | kit | 0 | 2 / 4 | green |
 
@@ -318,7 +325,7 @@ none
 Overall: green
 ```
 
-No measure is over green, so none needs a reason. Five sit at the edge of green, each
+No measure is over green, so none needs a reason. Six sit at the edge of green, each
 kept because a requirement needs it and nothing simpler covers it; the lead's prompt, last
 below, was near it until 0.4.0:
 
@@ -332,13 +339,16 @@ below, was near it until 0.4.0:
   other, since the critic's check sits between them.
 - Own skills (5 of 5): each holds what more than one role needs or what would bloat a
   prompt (section 3); a sixth makes the kit yellow.
-- Words in the author's prompt (794 of 800): the author writes, fixes by plan and report,
+- Words in the author's prompt (800 of 800): the author writes, fixes by plan and report,
   and handles a failed release. Its release and failure rules point to `lado-kit-format`
   rather than restate them; for 0.5.0 its `build-report` and the rewrite of `blueprint`
   pushed the fix of a failed release (merge conflict, merged kit text) into
   `lado-kit-format` ("Releasing"), and for 0.7.0 how `expects` comes from the blueprint
   went there too, leaving a one-line pointer, which for 0.8.0 covers `read_only` as well. A rule added to it should push another one into a skill.
-- Words in the lead's prompt (885 of 1000): the supervisor runs three flows, the interview
+- Words in the critic's prompt (800 of 800): the critic serves three flows, the rounds
+  and the release summary of 0.10.0; the rules themselves live in `kit-rubric`, and the
+  role only points to them. A rule added to it should move into `kit-rubric`.
+- Words in the lead's prompt (898 of 1000): the supervisor runs three flows, the interview
   and the gates' conversation, and from 0.5.0 writes `blueprint` and `plan` from the run's
   worktree with the diagrams attached (section "Artifacts and notes"). Rules it alone needs
   stay in it; shared ones are in skills, and the release procedure moved into
@@ -351,7 +361,7 @@ Filled by `improve`, newest first.
 
 | Date | Version | Change | ← Fact (session, run, metric or report) |
 |---|---|---|---|
-| 2026-12-09 | 0.10.0 | Simple for inexperienced users, stage 1 (R5, R6, R11, R12, R14, R15): the critic's `evaluate` of `create` and `improve` runs in rounds (`kit-rubric`, "Rounds and verdict"): round 1 searches in full, `changes` on any finding, and the author fixes all of them without the human; later rounds check only the diff of the fixes and report only high findings in the changed text; no full pass before `approved`; what is left goes under "Backlog", which the supervisor adds to the kit's `BACKLOG.md` at release; criterion 0, whether the kit does what the human asked, comes first. The gates show plain artifacts instead of the agents' documents: `outline` (supervisor, `kit-interview` "The outline") at `design_ok` and `plan_ok`, `release-summary` (critic) at `release_ok`; the flow diagrams are no longer attached to gates. One rule for every text the human reads, `kit-rubric` "For the human": the human's language, no codes, short, a question in one line with the recommendation and each option's effect, at most 3 questions on a card. The budget is a hint: it decides no verdict, is no question to the human and is not shown to them (`kit-budget`). `triage` puts every finding into the plan and asks the human only about fixes that change what the kit does. The report of `evaluate` starts with a plain "Summary"; its stop rule and "Missed earlier" stay. Test `tests/test_texts.py` for the gates' artifacts and codes | The brief "kit-builder must be simple for inexperienced users" (stage 1); the session kit-cv-checker (2026-12-07/08): 12 rejections at gates, 9 at release, rounds of 10 → 12 → 14 → 8 findings, `build` up to 6 visits a run; the human's note that cards with questions were hard to read |
+| 2026-12-09 | 0.10.0 | Simple for inexperienced users, stage 1 (R5, R6, R11, R12, R14, R15): the critic's `evaluate` of `create` and `improve` runs in rounds (`kit-rubric`, "Rounds and verdict"): round 1 searches in full, `changes` on any finding, and the author fixes all of them without the human; later rounds check only the diff of the fixes and report only high findings in the changed text; no full pass before `approved`; what is left goes under "Backlog", which the supervisor adds to the kit's `BACKLOG.md` at release; criterion 0, whether the kit does what the human asked, comes first. The gates show plain artifacts instead of the agents' documents: `outline` (supervisor, `kit-interview` "The outline") at `design_ok` and `plan_ok`, `release-summary` (critic) at `release_ok`; the flow diagrams are no longer attached to gates. One rule for every text the human reads, `kit-rubric` "For the human": the human's language, no codes, short, a question in one line with the recommendation and each option's effect, at most 3 questions on a card. The budget is a hint: it decides no verdict, is no question to the human and is not shown to them (`kit-budget`). `triage` puts every finding into the plan and asks the human only about fixes that change what the kit does. The report of `evaluate` starts with a plain "Summary"; its stop rule and "Missed earlier" stay. Test `tests/test_texts.py` for the gates' artifacts and codes. Then, from the replay of the kit-cv-checker session under these rules: a new medium or low finding seen in a later round goes under "Backlog" too; an open finding that carries the human's decision of this run blocks; high has examples (an agent waits with no way out, the human's answers or decisions are lost, an approved artifact shows a stale state); a finding the report's questions ask about is the human's (the author reports `blocked`), and the critic's `changes` note lists the questions; the author fixes a blueprint line that only lags a decision it records; the release summary's "Checked" says what the round looked for and "Limits" counts the backlog; the supervisor sends the report when the human asks for detail | The brief "kit-builder must be simple for inexperienced users" (stage 1); the session kit-cv-checker (2026-12-07/08): 12 rejections at gates, 9 at release, rounds of 10 → 12 → 14 → 8 findings, `build` up to 6 visits a run; the human's note that cards with questions were hard to read |
 | 2026-12-07 | 0.9.0 | The interview's round as separate `ask_human` calls: `kit-interview` ("Round format") asks each decision of a round in its own call, `question` the question, `details` the context with where it was found and the recommendation with why, `choices` the options with the recommended one first and the free answer on, instead of one message of numbered blocks answered as "1 yes, 2 as you recommend"; LADO shows the round in one card with buttons and one Send, and the supervisor ends its turn after the round. Independent questions still share a round, dependent ones wait, each answer is written down at once. `dependencies.lado` rises from `">=0.30"` to `">=0.37"`, the README says why | LAD-376; LAD-368 (LADO's `ask_human` description says a round of questions is answered in one card, ladohq/lado#420); LADO 0.37.0 (2026-10-13, LAD-28 waiting card: an agent's open questions in one card, answered together, `POST /api/sessions/{name}/answers`) |
 | 2026-10-11 | 0.8.1 | Two fixes from the session kit-tracker-jira-server (`BACKLOG.md`): `kit-budget`'s `flow_diagram.py` reads flows only from a kit's `flows/` (or a folder named `flows`), never `kit.yaml` or another file of the kit root; a kit without `flows/` (a skill-only kit) and a blueprint without skeletons have no flows, and `--out` and `--compare` then print `no flows in …` and exit 0; a kit with flows against a blueprint without skeletons still exits 2 (fixture tests). `lado-kit-format` ("Publishing") quotes the official marketplace's rule for naming the repository whole, with its exception: kits of the ladohq organisation are named `kit-<name>` | Session kit-tracker-jira-server, 2026-10-08: run create/tracker-jira-server, where the script exited 2 with `error: kit.yaml: states must be a non-empty mapping` and the supervisor ruled the diagram not applicable; run improve/tracker-jira-server, where the critic's F12.4 asked to rename `ladohq/kit-tracker-jira-server` and the human withdrew it at release; the marketplace's README, "Propose a kit" 4 (ladohq/marketplace 623296c) |
 | 2026-10-11 | 0.8.0 | Read-only roles of LADO 0.34 for the kits kit-builder writes and checks: `lado-kit-format` ("Read-only roles") gives `read_only: true` to a role that only reads, runs checks and reports through artifacts and notes, never to one that writes or commits a file or a lead that spawns workers or starts runs; no effect on a supervisor that does not lead; no sandbox, so the role's text still says what it must not change; the kit no longer runs on Codex CLI and its README says so; "The LADO a kit with `expects` or `read_only` needs" asks `>=0.34`, which `lado kits check` does not warn about. `kit-interview` asks who must not change the repository and maps it to `read_only`, the blueprint template has "role (read-only)"; `kit-rubric` known hole 7 (a checking role not read-only, criterion 12; read-only on a role that edits, commits or spawns, criterion 5; `>=0.34` missing, by hand, criterion 10; README silent on Codex CLI, criterion 11), the report quotes the check's `read-only roles: …` line; the author takes `read_only` from section 3, the critic quotes that line; `kit-budget` does not count `read_only` (fixture test). kit-builder's own roles stay without `read_only` (the critic commits its reports, the supervisor leads and spawns), so it stays on `lado: ">=0.30"` and runs on Codex CLI | LADO 0.34 (unreleased; read-only roles, LADO commits 34ba5ce..259e1e5): `kits.AGENT_KEYS`, LADO's README and AGENTS.md "Read-only roles"; `lado kits check` of LADO main on a fixture kit prints `read-only roles: reviewer` and no warning for a missing `dependencies.lado` |

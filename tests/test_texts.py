@@ -56,5 +56,11 @@ class TemplateTest(unittest.TestCase):
                 self.assertIsNone(CODE.search(path.read_text()))
 
 
+    def test_release_summary_is_honest_about_later_rounds(self):
+        text = TEMPLATES[1].read_text()
+        self.assertIn("only serious problems were looked", " ".join(text.split()))
+        self.assertIn("smaller things are in the kit's backlog", text)
+
+
 if __name__ == "__main__":
     unittest.main()
