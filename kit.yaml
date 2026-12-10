@@ -1,12 +1,12 @@
 name: kit-builder
-version: 0.9.0
+version: 0.10.0
 description: >-
   Build and evaluate LADO kits. A supervisor interviews you about your process or starts
-  from an archetype, writes a blueprint that says why each part of the kit exists, an
-  author writes the kit and a critic checks it against a complexity budget and a rubric
-  before release. The flow create takes a kit from interview to tag, improve takes an
-  existing kit from the critic's report to a new tag, and evaluate reports on any kit.
-  The blueprint, the plan and the reports are artifacts you read in LADO's UI.
+  from an archetype and writes a blueprint that says why each part of the kit exists, an
+  author writes the kit and a critic checks that it does what you asked; small findings
+  are fixed without you. The flow create takes a kit from interview to tag, improve takes
+  an existing kit from the critic's report to a new tag, and evaluate reports on any kit.
+  At each gate you read a short plain description, not the agents' documents.
 supervisor: supervisor
 dependencies:
   lado: ">=0.37"

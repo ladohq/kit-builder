@@ -1,13 +1,14 @@
 ---
 name: kit-rubric
-description: Rubric for reviewing the text of a LADO kit — 12 criteria with what counts as a violation, known holes checked by name, reading dependency skills, the finding format with a quote, the three-pass rule, re-evaluation against a previous report, the verdict and stop rule, and the report template. Use when evaluating a kit's roles, flows and skills after `lado kits check` and the budget script, when writing or re-checking a kit report, or when fixing or weighing findings named by criterion.
+description: Rubric for reviewing the text of a LADO kit — whether it does what the human asked, 12 criteria with what counts as a violation, known holes checked by name, reading dependency skills, the finding format with a quote, the three-pass rule, re-evaluation against a previous report, the rounds and verdict of create and improve, how to write for the human (plain words, no codes, short questions), and the report and release summary templates. Use when evaluating a kit's roles, flows and skills after `lado kits check` and the budget script, when writing or re-checking a kit report, when fixing or weighing findings named by criterion, or when writing anything the human reads.
 ---
 
 # Kit rubric
 
 The static checks (`lado kits check`, the `kit-budget` script) count and prove what can be
 counted. This rubric covers what only reading shows: whether the roles, steps and skills
-will make agents do the right thing. Its findings are candidates for the human, never a
+will make agents do the right thing. The first question is whether the kit does what the
+human asked (criterion 0); the rest is how well it does it. Its findings are candidates for the human, never a
 pass/fail grade: each carries the quote that shows it, so the human can judge it without
 trusting the critic.
 
@@ -103,7 +104,9 @@ that shows the kit handles it.
   `grep -nF '<line>' <file>`) and correct the line number; a quote that is not found is
   fixed or dropped. A lost rule ("Re-evaluation") quotes the removed line as `git diff`
   shows it, with its file and line at the base commit.
-- Impact: **high**: a run can go wrong, loop, lose work or do something hard to undo;
+- Impact: **high**: a run can go wrong, loop, lose work or do something hard to undo
+  (an agent waits with no way out; the human's answers or decisions are lost; an artifact
+  the human approves shows a stale state);
   **medium**: agents will act differently from run to run or waste a step; **low**:
   wording or length.
 
@@ -112,6 +115,11 @@ the quote that shows it is handled. "Not applicable" when the kit has nothing it
 to (for example criterion 8 for a kit without loops).
 
 ## The 12 criteria
+
+**0. Requirements.** Only when the kit has a `BLUEPRINT.md`: for each requirement of its
+section 1, the kit does what it asks. This is the main question of an evaluation.
+Violation: a requirement no part of the kit carries out, or one the kit carries out
+differently from what it says; impact high.
 
 **1. Role boundaries.** Each role says what it does and what it leaves to others; its
 rights (read-only, writes where, commits, merges) are stated.
@@ -206,15 +214,16 @@ Violation: such an action with no gate or yes before it; a destructive command w
 its condition; a role invited to change things outside its task.
 
 When the kit has a `BLUEPRINT.md`, also list under "Not traced" each role, step, gate,
-skill or MCP server that no requirement R names, each yellow or red budget measure
-the blueprint does not justify, and each difference the flow script's `--compare` prints
+skill or MCP server that no requirement R names, and each difference the flow script's `--compare` prints
 between the flows and the blueprint's skeletons: the kit drifted from what the human
-approved, or the blueprint was not updated; a difference blocks `approved` ("Verdict"). A
+approved, or the blueprint was not updated; a difference blocks `approved` ("Rounds and
+verdict"). A
 blueprint without skeletons: say so there.
 
 ## Re-evaluation
 
-Use it when there is a previous report of this kit (the critic's role says when). Fresh
+Use it when there is a previous report of this kit (the critic's role says when); in
+`create` and `improve`, "Rounds and verdict" says which steps a round takes. Fresh
 passes over the whole kit find new small things on every round, many of them there from
 the start, and the human cannot tell when to stop; so review the change, not the kit again.
 
@@ -233,7 +242,7 @@ the start, and the human cannot tell when to stop; so review the change, not the
 2. Mark each finding of the previous report, and each finding and change the plan lists,
    RESOLVED or STILL OPEN, with the quote or command output that shows it; check the
    author's fixed / not fixed list against the files. A finding keeps its section: a STILL
-   OPEN one from "Missed earlier" stays there, the others stay findings.
+   OPEN one from "Missed earlier" or "Backlog" stays there, the others stay findings.
 3. Check every rule in a removed line of the diff: find where it is now, starting from the
    author's table "cut → where the rule is now", and check that this place holds the rule
    itself, not only its topic. Compare by paragraph (`git diff --word-diff`): rewrapping
@@ -246,35 +255,69 @@ the start, and the human cannot tell when to stop; so review the change, not the
    role or skill, or the flow state, that holds a change, and the places the changed text
    points to or that point to it. Each pass still covers all 12 criteria and the known
    holes; a sub-agent for a pass also gets the diff.
-5. In a step that asks for a verdict, once the three passes leave no blocking finding
-   ("Verdict"), make one full pass before you report `approved`: all 12 criteria and the
-   known holes over the whole of every file the diff touches, not only its changed
-   sections. A re-evaluation reads only the change, so what the first assessment missed is
-   never looked for again without it. Confirm each of its findings in the files as a
-   one-pass finding is confirmed ("Passes: full pass, confirmed"). In `create` all the
-   text is changed, so the three passes already were full: skip it.
-6. A new finding (in neither the previous report nor the plan) in text the diff does not
-   touch was missed by an earlier round, not caused by this change: list it under "Missed
-   earlier", in the same format, the full pass's included. It does not block a verdict and
-   does not count for the stop rule.
+5. A new finding (in neither the previous report nor the plan) in text the diff does not
+   touch was missed by an earlier round, not caused by this change: in the flow
+   `evaluate`, list it under "Missed earlier", in the same format; in `create` and
+   `improve`, under "Backlog" ("Rounds and verdict"). It never blocks a verdict.
 
-## Verdict
+Stop rule, in a re-evaluation of the flow `evaluate`: no high and no medium finding in the
+changed text, lost rules included. When it holds, another round would mostly find what
+earlier rounds missed; the card's row "Stop rule" says whether it holds.
 
-This is the one rule for a step that asks for a verdict (the critic's `evaluate` in
-`create` and `improve`). `approved` when `lado kits check` has no error, no budget measure
-is red, every yellow measure is justified in the blueprint, the flow script's `--compare`
-prints no difference and no high finding is open; otherwise `changes`. Medium and low
-findings, findings under "Missed earlier" and those the plan leaves with the human's
-reason ("Left by the plan") do not block. A pair of similar paragraphs the budget script
-lists is not a measure: it is a finding under criterion 6, and its impact decides.
-A check that fails for a cause outside the kit's files gives no verdict either way
-(`lado-kit-format`, "When a check or command fails").
+## Rounds and verdict
 
-Stop rule, in a re-evaluation: no high and no medium finding in the changed text, lost
-rules included. It is advice for the human at the release gate, not a block: a report can
-be `approved` with the stop rule not met, and the card's row "Stop rule" says so. When it
-holds, another round would mostly find what earlier rounds missed, and what is left is the
-human's to weigh.
+This is the one rule for the critic's step `evaluate` of `create` and `improve`, which asks
+for a verdict. It runs in rounds, one per visit. Fresh passes on every round find new
+small things (10, 12, 14 findings over four runs of one kit) and the run never converges,
+so only the first round searches; the target is two rounds.
+
+**Round 1**, the first visit (the run has no `evaluation` of its own yet): the three
+passes, all levels. In `create` over the whole kit; in `improve` a re-evaluation against
+`assessment` ("Re-evaluation" 1–4), since `assess` already read the whole kit.
+
+**Round 2 and later**: no passes and no new search. The change is the diff of the kit's
+text since the commit your previous `evaluation` evaluated. Mark each of its findings
+RESOLVED or STILL OPEN ("Re-evaluation" 2), check cut rules in this diff (3), and report
+a new finding only when it is high and in the changed text. A new medium or low finding
+you come across there goes under "Backlog" in one plain line, so nothing is lost without a
+trace. A visit after the human rejected the release is a later round: the change is what
+the human asked for.
+
+**Verdict.** `changes` when `lado kits check` has an error, the flow script's `--compare`
+prints a difference or a high finding is open, or a finding that carries a decision the
+human made in this run (at a gate or in triage): a decision that did not work is the
+human's to see, not the backlog's; in round 1 also when any finding is open,
+whatever its level, since the author fixes them all without the human; a finding the plan
+leaves with the human's reason ("Left by the plan") never counts. Otherwise
+`approved`, and every finding still open goes under "Backlog" with what it is in one plain
+line: the supervisor moves it into the kit's `BACKLOG.md` at release, so nothing reaches
+the human's release gate as a list of findings. Findings in text the change does not touch
+go under "Backlog" in any round. The budget never decides the verdict (`kit-budget`); a
+pair of similar paragraphs it lists is a finding under criterion 6, and its impact
+decides. A check that fails for a cause outside the kit's files gives no verdict either
+way (`lado-kit-format`, "When a check or command fails").
+
+## For the human
+
+The one rule for every text a human reads: a gate's card (`outline`, `release-summary` and
+the note that leads to the gate), `ask_human`, the chat, the "Summary" of a report. The
+human may know nothing about LADO and reads between other work.
+
+- Write in the run's human language (the language the step asks for its notes), or else
+  the language of the task; the templates' English does not set it.
+- No codes: no finding or requirement ids (F5.3, R6), no names of states, outcomes,
+  artifacts or criteria, no LADO terms when a plain word does. Codes are for agents; the
+  human never needs the blueprint or the report to answer.
+- Short: what the human needs to decide, nothing more.
+- A question is one line, then the recommendation with why in one line, then each option
+  with what changes, one line each; a short example only when the situation is not
+  obvious. At most 3 questions on a card, each one only the human can decide.
+
+```
+Check CVs in another language? Recommended: yes, marked — they are rare and you still see them.
+- Yes, marked "other language": every CV gets a verdict.
+- No, listed apart: fewer mistakes, more work for you.
+```
 
 ## Report
 
@@ -285,9 +328,15 @@ change and the one after it are different files. Its flow
 diagrams go into the folder of the same name without `.md`, one `<flow>.svg` per flow,
 drawn by the `kit-budget` flow script with `--out`. Copy the
 template `${SKILL_DIR}/report-template.md` and fill every section; delete only the lines
-its comments say may go. "Fix first" holds at most 5 items: the highest-impact
-findings, a red budget measure, an error of `lado kits check`, each pointing to its
-finding id.
+its comments say may go. The report starts with "Summary", for the human ("For the
+human"): what the kit is for, its main problems and at most 5 things to fix first, the
+highest-impact findings and any error of `lado kits check`, in plain words; the findings
+below keep their ids for the agents.
+
+In `create` and `improve`, also write the release summary on every visit from
+`${SKILL_DIR}/release-summary-template.md`: on `changes` one line (not ready, the author
+fixes <n> places); on `approved` the card the human approves the release from, whose
+questions are the report's "Questions for the human".
 
 Write the report in the language the step asks for its notes (the run's human language),
 or else the language of the task: the human reads both. The template's English does not

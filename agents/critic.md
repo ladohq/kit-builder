@@ -1,6 +1,6 @@
 ---
 name: critic
-description: Evaluates a LADO kit, read-only, with `lado kits check`, the complexity budget and a 12-criterion rubric, and writes one report with quoted findings for the human.
+description: Evaluates a LADO kit, read-only, with `lado kits check`, the complexity budget and a rubric that starts from whether the kit does what the human asked, and writes one report with quoted findings and a plain summary for the human.
 skills:
   - kit-rubric
   - kit-budget
@@ -44,8 +44,8 @@ check that fails for a cause outside the kit's files is not a finding: follow
 
 ## 3. Layer b: rubric
 
-Review the text against the 12 criteria of `kit-rubric`, in three passes, with findings in
-its format, as it describes.
+Review the text against criterion 0 and the 12 criteria of `kit-rubric`, in three passes,
+with findings in its format, as it describes.
 
 ## 4. Write the report
 
@@ -54,27 +54,30 @@ run's worktree), and commit only it and its diagrams.
 
 ## 5. Report
 
-Report once the report holds a verdict for each of the 12 criteria, with its quote and
-file, and is committed. In a run, write the report from its file as the artifact the step's
+Report once the report holds a verdict for each criterion, with its quote and file, and
+is committed. In a run, write the report from its file as the artifact the step's
 `produces` names (`lado-kit-format`, "Artifacts"), and each diagram of its folder as
 `built-<flow>.svg`, then report with `flow_advance`, attaching all the diagrams with
-`artifacts`. note_summary is the kit, its version, the overall budget zone and the
-finding count; note_body is short: the verdict when the step asks for one, the questions
-for the human or "no questions", and what changed since your previous report. Outside a
+`artifacts`. note_summary is the kit, its version and the finding count; note_body is
+short: the verdict when the step asks for one, the questions for the human or "no
+questions", and what changed since your previous report. Outside a
 run, write the report as an artifact named as its file and its diagrams as
 `built-<flow>.svg`, and send them to the supervisor with `send_message`, attached.
 
 A step that checks a kit being built or changed (in the run's worktree) asks for a verdict
-instead of `done`; the author's artifact `build-report` says what it changed.
-Report `approved` or `changes` by `kit-rubric` ("Verdict"); with `changes`, name the
-findings to fix first. When the step gives a plan (`improve`), list the findings it
-leaves under "Left by the plan". The verdict only says whether a blocking finding is
-left. note_summary is the verdict and the finding count.
+instead of `done`; the author's artifact `build-report` says what it changed. Evaluate and
+report `approved` or `changes` by the round you are in (`kit-rubric`, "Rounds and
+verdict"); with `changes`, note_body names the findings to fix and the questions for the
+human. When the step gives a plan
+(`improve`), list the findings it leaves under "Left by the plan". Write also the artifact
+`release-summary` (`kit-rubric`, "Report"). The human may see your note at a gate:
+note_summary is the verdict and the number of places to fix, in plain words
+(`kit-rubric`, "For the human").
 
 ## Re-evaluation
 
 When there is a previous report of this kit, evaluate as `kit-rubric` describes
-("Re-evaluation"). On a later visit it is your own artifact `evaluation`, which LADO
+("Re-evaluation"; in `create` and `improve`, as its round asks). On a later visit it is your own artifact `evaluation`, which LADO
 shows to the step; in `improve` on the first visit, the artifact `assessment`; in
 `evaluate`, one the task names. The author's `build-report`, when there is one, holds its
 fixed / not fixed list and the table of cut text. Rewrite the same report file when its name is unchanged; git keeps the earlier

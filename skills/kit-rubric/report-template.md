@@ -7,7 +7,17 @@
 - Mode: <full, or re-evaluation against <previous report>, `git diff <base>`>
 - Passes: <how the three passes ran>; <n> one-pass findings dropped, <k> kept as confirmed
 
-Findings are candidates for the human to weigh, not a pass/fail grade.
+## Summary
+
+<!-- For the human (kit-rubric, "For the human"): plain words, no ids or codes, in the
+run's human language. A few lines: what the kit is for and does, how it stands, the main
+problems, then the list below. -->
+
+Fix first:
+1. <at most 5, most harmful first: what to change and why, in one plain line each>
+
+The rest of the report is the detail behind this summary: findings are candidates to
+weigh, not a pass/fail grade.
 
 ## Card
 
@@ -18,7 +28,8 @@ Findings are candidates for the human to weigh, not a pass/fail grade.
 | a. Flows | <n> drawn; <same as the blueprint's skeletons, <n> differences, or "no skeletons in BLUEPRINT.md" or "no BLUEPRINT.md"> |
 | b. Rubric | <n> findings (<h> high, <m> medium, <l> low); <k> of 12 criteria without findings |
 | Covers | <full evaluation of the whole kit, <n> files; or re-evaluation of the changed text, with a full pass over <n> files the diff touches, or without one> |
-| Stop rule | <re-evaluation only: holds, or not met: <h> high, <m> medium — advice for the release gate, not a block; delete the row in a full evaluation> |
+| Round | <create and improve only: 1, or 2 and later (only the change, only high findings); delete the row otherwise> |
+| Stop rule | <re-evaluation in the flow `evaluate` only: holds, or not met: <h> high, <m> medium; delete the row otherwise> |
 
 The count covers only what the row "Covers" names: a count of a re-evaluation and one of a
 full evaluation are not comparable.
@@ -54,19 +65,15 @@ skeleton to compare with. -->
 <whole output of --compare> (exit status <n>)
 ```
 
-## Fix first
-
-<!-- Most harmful first, as kit-rubric says. Each: one line, what to change, and the
-finding id, budget measure or check error it comes from. -->
-
-1. <...> (F<id>)
-
 ## Findings
 
 <!-- One subsection per criterion, all 12, in this order. A criterion without findings
 gets one line: what was checked and the quote that shows it is handled, or "Not
 applicable" and why. Finding format: see the kit-rubric skill. In a re-evaluation,
-only findings in the changed text, lost rules included. -->
+only findings in the changed text, lost rules included. Criterion 0 only when the kit has
+BLUEPRINT.md: one line per requirement, met (where) or a finding. -->
+
+### 0. Requirements
 
 ### 1. Role boundaries
 
@@ -129,8 +136,16 @@ the finding id. "None removed" when the diff removes no rule. -->
 
 ## Missed earlier
 
-<!-- Findings in text the diff does not touch, the full pass's included, in the finding
-format. They do not block a verdict. "None" when there are none. -->
+<!-- The flow `evaluate` only: findings in text the diff does not touch, in the finding
+format. They do not block a verdict. "None" when there are none; otherwise delete the
+section. -->
+
+## Backlog
+
+<!-- create and improve only (kit-rubric, "Rounds and verdict"): every finding left open
+on `approved` and every finding in text the change does not touch, each as one plain line
+(what it is and where), for the kit's BACKLOG.md. "None" when there are none; otherwise
+delete the section. -->
 
 ## Left by the plan
 
@@ -139,8 +154,9 @@ Otherwise delete this section. -->
 
 ## Questions for the human
 
-<!-- Decisions only the human can make, numbered, each with a recommended answer. Delete
-the section when there are none. -->
+<!-- At most 3 decisions only the human can make, each in the form of kit-rubric "For the
+human": the question in one line, the recommendation with why, the options with what
+changes. Delete the section when there are none. -->
 
 ## Found on the way
 

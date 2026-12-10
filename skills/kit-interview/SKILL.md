@@ -1,6 +1,6 @@
 ---
 name: kit-interview
-description: How to interview a human about the LADO kit they need — the branches (transfer an existing process, start from scratch, or improve an existing kit by the critic's report, restoring its BLUEPRINT.md), a question bank, the round format, how to turn their material (CLAUDE.md, their skills, a process description, tracker statuses) into roles, steps and gates, and the BLUEPRINT.md template. Use when designing a new kit or planning changes to one; for choosing among ready team shapes use kit-archetypes, for the kit file format use lado-kit-format.
+description: How to interview a human about the LADO kit they need — the branches (transfer an existing process, start from scratch, or improve an existing kit by the critic's report, restoring its BLUEPRINT.md), a question bank, the round format, how to turn their material (CLAUDE.md, their skills, a process description, tracker statuses) into roles, steps and gates, the BLUEPRINT.md template and the plain outline the human approves. Use when designing a new kit or planning changes to one; for choosing among ready team shapes use kit-archetypes, for the kit file format use lado-kit-format.
 ---
 
 # Kit interview
@@ -11,11 +11,12 @@ find the rest yourself.
 
 ## Round format
 
-A round is several `ask_human` calls in a row, one per decision:
+A round is several `ask_human` calls in a row, one per decision, each written as
+`kit-rubric` says ("For the human": plain words, no codes, short):
 
-- `question`: the question itself, answerable in a sentence;
-- `details`: why it matters for the kit, what you already found (with where), and your
-  recommendation with why (usually the simpler option);
+- `question`: the question itself, in one line;
+- `details`: your recommendation with why (usually the simpler option), then each option
+  with what changes, one line each, and a short example when the situation is not obvious;
 - `choices`: the options, the recommended one first; leave the free answer on.
 
 LADO shows the round in one card and the human answers it with one Send; end your turn
@@ -23,7 +24,8 @@ after the round, the answers come as messages. Put several questions in one roun
 none of their answers changes another. A question whose sense or options depend on an
 earlier answer waits for that answer, in a round of its own.
 Write each answer down as a requirement (R-number) or as a decision in the blueprint at
-once, so nothing lives only in the chat. When an answer contradicts an earlier one, say so
+once, so nothing lives only in the chat; the numbers are for the agents, never in what you
+show the human. When an answer contradicts an earlier one, say so
 and ask which holds.
 
 ## Branches
@@ -57,18 +59,17 @@ either branch, then the domain questions below.
 **Existing kit** (the flow `improve`). The kit and the critic's report of its current
 version are given; the human decides what changes, and the blueprint records why.
 1. Read every file of the kit and the whole report before the first question.
-2. No `BLUEPRINT.md`: restore it from the template, so that the critic stops reporting
-   yellow measures nothing justifies. Requirements are what the README, the roles and the
+2. No `BLUEPRINT.md`: restore it from the template, so that the critic can check the kit
+   against what it is for. Requirements are what the README, the roles and the
    flows make the kit do, each with the file it comes from; section 2 is the nearest
    archetype or the process the roles describe; section 3 traces every element; section 4
    is the budget script's output. Ask the human only about what the kit cannot tell you,
    in one round: a requirement you inferred and are unsure of, an element no requirement
-   covers (cut it, or keep it with which reason), each measure over green (its reason, or
-   cut).
-3. Go through the report in rounds: each finding with your recommendation (fix, or leave
-   with a reason), each of its "Questions for the human", each measure over green that
-   keeps its place (the human's reason goes into section 4), then each change the human
-   asks for that no finding covers. A finding that changes a requirement or adds or drops
+   covers (cut it, or keep it with which reason).
+3. Every finding goes into the plan's "Fix" without a question: small ones are not the
+   human's to sort. Ask the human in rounds only about a finding whose fix changes what the
+   kit does for its user, each of the report's "Questions for the human", then each change
+   the human asks for that no finding covers. A finding that changes a requirement or adds or drops
    an element changes sections 1 and 3 too.
 4. Add a row to section 5 per change: the planned version, the change, and the report and
    finding it comes from. Commit the blueprint.
@@ -143,4 +144,12 @@ Each time you change one, draw it again with the `kit-budget` flow script,
 `--out blueprint-flows` at the same root, and commit the SVGs with `BLUEPRINT.md`; your
 note carries them as your role says. A blueprint without skeletons, restored or written
 before them, gets skeletons of the kit's flows as they are; the plan's changes to a flow
-change its skeleton.
+change its skeleton. The skeletons and diagrams are for the agents and the critic's check;
+the human approves the outline.
+
+## The outline
+
+The blueprint and the plan are for the agents; the human approves the artifact `outline`
+at the gate. Write it from `${SKILL_DIR}/outline-template.md` on every `ready`, from the
+committed blueprint (and in `improve` the plan), following `kit-rubric` ("For the human"):
+what the kit does, step by step, in plain words; in `improve`, what changes.

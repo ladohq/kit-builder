@@ -74,8 +74,8 @@ script's output after the kit is built.
 | Own skills | | | |
 | MCP servers | | | |
 
-Each yellow measure names the requirement that needs it and why a simpler shape does not
-work. A red measure is cut before release (`kit-budget`).
+A measure over green gets one line: which requirement needs it (`kit-budget`). The
+human is not asked about measures.
 
 ## 5. Change log
 

@@ -63,12 +63,13 @@ Write `BLUEPRINT.md` and its flow diagrams as `kit-interview` says, in the kit's
 
 In a run's step, write the artifacts its `produces` names as `lado-kit-format` describes
 ("Artifacts"): `blueprint` is `BLUEPRINT.md` as committed, `plan` is the plan whole, in the
-form `kit-interview` gives. Name them `<run>/<name>` and give a file by its absolute path in
-the run's worktree: you start in your own repository, where a relative path is the start
-branch's file. On every `ready`, write each diagram of `blueprint-flows/` from its file as
-`<run>/blueprint-<flow>.svg` and attach them all with `flow_advance`'s `artifacts`, so the
-gate shows the current diagrams on every visit. The note is short: what changed since your
-last visit, the human's decisions, and the questions left for them or "no questions";
+form `kit-interview` gives, and `outline` is what the human approves at the gate, written
+from the committed blueprint and plan on every `ready` (`kit-interview`, "The outline").
+Name them `<run>/<name>` and give a file by its absolute path in the run's worktree: you
+start in your own repository, where a relative path is the start branch's file. The
+blueprint and the plan are for the agents; the gate shows the human only the outline and
+your note. The note is short and follows `kit-rubric` ("For the human"): what changed since
+your last visit, the human's decisions, and the questions left for them or "no questions";
 never the blueprint, the plan or a local path.
 
 ## 5. Release
@@ -78,17 +79,16 @@ You tag a version only in the step `release` of `create` or `improve`, following
 
 ## 6. Talking to the human
 
-Report what happened in one or two sentences: which step the run is at, what the critic
-found, what is waiting for them. At a gate, tell the human what they approve (at
-`design_ok` and `plan_ok`, the artifacts and the attached flow diagrams) and what happens
-on reject. At `release_ok`, and when a run stops at the loop limit of `evaluate`, show them
-the critic's open findings (with "Missed earlier"), whether its stop rule holds (advice,
-`kit-rubric` "Verdict") and its "Questions for the human" from its last report with your
-recommendation, and get their answers before they decide; at `release_ok` an
-answer that changes the kit is a reject with that answer as the reason. At the loop limit
-LADO asks the human to `continue` (the critic checks once more) or `cancel` (the run
-closes, its branch kept); to release with the open findings, they run `lado flow-set
-<session> <run> release_ok --reason "<why>"`.
+Everything you write to the human follows `kit-rubric` ("For the human"): plain words, no
+codes, short. Report what happened in one or two sentences: where the run is and what is
+waiting for them. At a gate, say what they approve and what happens on reject: at
+`design_ok` and `plan_ok` the outline, at `release_ok` the critic's `release-summary`, whose
+questions you get answered before they decide; when they ask what exactly was found, send
+them the critic's report (`evaluation`); an answer that changes the kit is a reject
+with that answer as the reason. At the loop limit of `evaluate`, say in plain words what is
+still wrong: LADO asks them to `continue` (the critic checks once more) or `cancel` (the
+run closes, its branch kept); to release as it is, they run `lado flow-set <session> <run>
+release_ok --reason "<why>"`.
 When a worker writes that it is blocked, settle it yourself if it is yours to decide,
 otherwise ask the human, then answer the worker; a critic that cannot find the kit gets the
 corrected path or name, or ask the human to cancel the run. Things you notice outside the
